@@ -15,6 +15,17 @@ def _engine():
     with _lock:
         if _ocr is None:
             from rapidocr_onnxruntime import RapidOCR
+
+            from ..resources import threads
+            if threads():  # ONNX Runtime otherwise starts a thread per CPU of the host
+                import rapidocr_onnxruntime.utils as rutils
+                make = rutils.SessionOptions
+
+                def options():
+                    o = make()
+                    o.intra_op_num_threads, o.inter_op_num_threads = threads(), 1
+                    return o
+                rutils.SessionOptions = options
             _ocr = RapidOCR()
             # Default detector input upsizes the short side to 736 px; cap the long side instead
             # (about 2x faster on typical screenshots, same results for text this size).

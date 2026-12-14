@@ -26,6 +26,8 @@ COPY js js
 COPY extension extension
 COPY index.html .
 
-ENV FL_ENV=production FL_STORAGE_DIR=/tmp/fontlens FL_INSPECTOR_BROWSER=off MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1
+# One thread for each native library: the host reports many CPUs, and every thread costs memory.
+ENV FL_ENV=production FL_STORAGE_DIR=/tmp/fontlens FL_INSPECTOR_BROWSER=off FL_CPU_THREADS=1 \
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 WORKDIR /app/backend
 CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --proxy-headers --forwarded-allow-ips "*" --workers 1 --timeout-keep-alive 30

@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import batch, maintenance
+from . import batch, maintenance, resources
 from .config import settings
 from .db import Base, SessionLocal, engine
 from .engine.catalogue import catalogue
@@ -53,6 +53,7 @@ log = logging.getLogger("fontlens.http")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    resources.limit_threads()
     setup_logging()
     Base.metadata.create_all(engine)
     with SessionLocal() as db:
@@ -117,7 +118,7 @@ def create_app(testing: bool = False) -> FastAPI:
 
     @app.get("/api/health", tags=["meta"])
     def health():
-        return {"ok": True, "catalogue": catalogue().stats()}
+        return {"ok": True, "catalogue": catalogue().stats(), "memory": resources.memory()}
 
     @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
     def api_404(rest: str):
