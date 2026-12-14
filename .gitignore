@@ -1,0 +1,12 @@
+tools/node_modules/
+tools/.cache/
+backend/.env
+backend/storage/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+.vercel/
+.claude/
+*.log

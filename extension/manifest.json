@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "FontLens: identify fonts",
+  "short_name": "FontLens",
+  "version": "1.0.0",
+  "description": "Find out which fonts a page uses, inspect any text, and identify the font in any image or part of the screen. Free.",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "FontLens", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["activeTab", "contextMenus", "scripting", "storage"],
+  "host_permissions": ["http://localhost:8000/*", "http://127.0.0.1:8000/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "options_page": "options.html",
+  "commands": {
+    "pick-region": { "suggested_key": { "default": "Alt+Shift+F" }, "description": "Select part of the page to identify its font" },
+    "inspect": { "suggested_key": { "default": "Alt+Shift+I" }, "description": "Inspect fonts by hovering over text" }
+  }
+}

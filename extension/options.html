@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FontLens settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <header class="bar"><span class="mark">Aa</span><b>FontLens settings</b></header>
+  <form id="form">
+    <label for="server">FontLens server address</label>
+    <input id="server" type="url" required placeholder="http://localhost:8000">
+    <p class="muted small">Where your FontLens site runs. Images you identify are sent there, and nowhere else. Sign in on that site in this browser to use your account's history and limits.</p>
+    <div class="row"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" id="test">Test connection</button></div>
+    <p id="msg" class="small" role="status"></p>
+  </form>
+  <section>
+    <h2>Keyboard shortcuts</h2>
+    <p class="small">Alt+Shift+F: select an area to identify. Alt+Shift+I: inspect fonts on hover. Change them at <code>chrome://extensions/shortcuts</code> (or <code>edge://extensions/shortcuts</code>).</p>
+    <h2>Privacy</h2>
+    <p class="small">The extension only reads a page when you use it there. It doesn't track browsing and has no analytics.</p>
+  </section>
+  <script src="options.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FontLens: identify any font from an image or website</title>
+  <meta name="description" content="Identify fonts from screenshots, photos and websites. Ranked matches with confidence scores, free alternatives, licence info and CSS snippets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="fontIndexCss" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234338ca'/><text x='16' y='23' font-size='19' font-family='Georgia' font-weight='700' fill='white' text-anchor='middle'>Aa</text></svg>">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#/" class="brand" aria-label="FontLens home">
+        <span class="brand-mark">Aa</span><span>FontLens</span>
+      </a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+      <nav id="nav" class="nav">
+        <a href="#/detect" data-route="detect">Identify font</a>
+        <a href="#/inspect" data-route="inspect">Website inspector</a>
+        <a href="#/create" data-route="create">Create a font</a>
+        <a href="#/tools" data-route="tools">Font tools</a>
+        <a href="#/history" data-route="history">History</a>
+        <a href="#/api" data-route="api">API</a>
+        <a href="#/admin" data-route="admin" id="navAdmin" hidden>Admin</a>
+        <a href="#/account" data-route="account" id="navAccount" hidden>Account</a>
+        <button type="button" class="btn btn-sm btn-ghost" id="navLogin" hidden>Log in</button>
+        <a href="#/detect" class="btn btn-sm btn-primary nav-cta">Try it free</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HOME ============ -->
+    <section class="page" data-page="home">
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Font identification for designers and developers</p>
+            <h1>What font is that?<br><span class="hero-accent">Find it, plus a free alternative.</span></h1>
+            <p class="lede">Drop in a screenshot or photo. FontLens ranks the closest matches with a confidence score, shows each one beside your image, and lists open-licence alternatives with ready-to-paste CSS.</p>
+            <div class="hero-cta">
+              <a href="#/detect" class="btn btn-primary btn-lg">Identify a font</a>
+              <a href="#/inspect" class="btn btn-ghost btn-lg">Inspect a website</a>
+            </div>
+            <p class="fine" id="heroFine">Free, no sign-up needed. Images checked without an account are deleted after 24 hours.</p>
+          </div>
+          <div class="hero-drop" id="heroDrop" tabindex="0" role="button" aria-label="Drop an image, or press Enter to choose one">
+            <div class="hero-drop-inner">
+              <div class="drop-icon" aria-hidden="true">⤓</div>
+              <strong>Drop an image here</strong>
+              <span>or paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> anywhere on the site</span>
+              <button class="btn btn-sm btn-ghost" id="heroSample" type="button">Try a sample image</button>
+            </div>
+            <div class="hero-specimens" aria-hidden="true">
+              <span style="font-family:'Playfair Display';font-weight:700">Editorial</span>
+              <span style="font-family:'Montserrat';font-weight:700">BRAND</span>
+              <span style="font-family:'Pacifico'">Script</span>
+              <span style="font-family:'JetBrains Mono'">mono()</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap section">
+        <h2 class="section-title">Why FontLens</h2>
+        <div class="cards-3">
+          <article class="card feature">
+            <div class="feature-num">01</div>
+            <h3>Free alternatives with every result</h3>
+            <p>Matched a paid font? Every result lists at least three of the closest open-licence fonts, so you can use something similar today.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature-num">02</div>
+            <h3>A workflow, not only a lookup</h3>
+            <p>Confidence scores, previews in your own text, licence notes, CSS export, history and a website inspector, all in one place.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature-num">03</div>
+            <h3>Built for Indic scripts</h3>
+            <p>Devanagari and Tamil matching is on the roadmap, for scripts that existing tools handle poorly.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="wrap section">
+          <h2 class="section-title">How it works</h2>
+          <ol class="steps">
+            <li><span class="step-n">1</span><div><h3>Add an image</h3><p>Upload, drag and drop, paste a screenshot or give an image URL. PNG, JPG and WEBP up to 10 MB.</p></div></li>
+            <li><span class="step-n">2</span><div><h3>Select the text</h3><p>Drag a box around one line of text. FontLens straightens tilted text (up to ±30°) and normalises contrast.</p></div></li>
+            <li><span class="step-n">3</span><div><h3>Compare matches</h3><p>See the top five fonts with a similarity score, rendered beside your crop. Type your own preview text to check details.</p></div></li>
+            <li><span class="step-n">4</span><div><h3>Use it</h3><p>Copy the CSS, check the licence, or pick a free alternative. Mark the result right or wrong to improve the index.</p></div></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="wrap section">
+        <h2 class="section-title">How FontLens compares</h2>
+        <div class="table-scroll">
+          <table class="compare">
+            <thead><tr><th></th><th>Typical font finders</th><th>FontLens</th></tr></thead>
+            <tbody>
+              <tr><td>Confidence score per match</td><td>Rarely</td><td class="yes">Yes, 0 to 100%</td></tr>
+              <tr><td>Free alternatives for paid fonts</td><td>No</td><td class="yes">At least 3 per match</td></tr>
+              <tr><td>Licence information</td><td>No</td><td class="yes">Licence type and official link</td></tr>
+              <tr><td>CSS snippet</td><td>No</td><td class="yes"><code>@font-face</code> or Google Fonts link</td></tr>
+              <tr><td>Fonts used on a website</td><td>Separate tool</td><td class="yes">Built in, with weights and elements</td></tr>
+              <tr><td>History</td><td>No</td><td class="yes">Your last 10 detections, free</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="wrap section">
+          <h2 class="section-title">Everything is free</h2>
+          <p class="center muted">No plans, no paywalls, no ads. Create a free account to keep your history across devices.</p>
+          <div class="roadmap">
+            <div class="road-col"><span class="pill pill-live">Identify</span><ul><li>Upload, paste, drag and drop, image URL or PDF</li><li>Automatic text reading</li><li>Several fonts per image</li><li>Top matches with confidence and free alternatives</li><li>CSS and licence info</li><li>Share links</li></ul></div>
+            <div class="road-col"><span class="pill pill-live">Create</span><ul><li>Turn a sample into your own font</li><li>Letters you don't have are drawn in the same style</li><li>Redraw any letter</li><li>Download TTF and WOFF2</li></ul></div>
+            <div class="road-col"><span class="pill pill-live">Explore</span><ul><li>Website font inspector</li><li><a href="#/extension">Browser extension</a></li><li>Font generator for social posts</li><li>Font pairing and type scale</li><li>2,500+ font browser</li></ul></div>
+            <div class="road-col"><span class="pill pill-live">Work together</span><ul><li>Collections</li><li>Team workspaces</li><li>Batch jobs and brand audits</li><li>Free API with keys</li></ul></div>
+          </div>
+          <p class="center muted small">Fair use: 30 detections a day without an account, 500 a day with one, 1,000 API calls a day. Need more? Just ask.</p>
+        </div>
+      </div>
+
+      <div class="wrap section cta-final">
+        <h2>Stop guessing fonts.</h2>
+        <p>Your first detection takes about ten seconds.</p>
+        <a href="#/detect" class="btn btn-primary btn-lg">Identify a font</a>
+      </div>
+    </section>
+
+    <!-- ============ DETECT ============ -->
+    <section class="page" data-page="detect" hidden>
+      <div class="wrap section-tight">
+        <div class="page-head">
+          <h1>Identify a font</h1>
+          <p class="muted">Clean screenshots of a single line of text give the best results.</p>
+        </div>
+
+        <div class="detect-grid">
+          <div class="panel" id="inputPanel">
+            <h2 class="panel-title"><span class="step-n sm">1</span> Add an image</h2>
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose an image file, or drop one here">
+              <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,application/pdf" hidden>
+              <div class="drop-icon" aria-hidden="true">⤓</div>
+              <strong>Drop, paste or <u>choose a file</u></strong>
+              <span class="muted small" id="dropHint">PNG, JPG or WEBP, up to 10 MB</span>
+            </div>
+            <form class="url-row" id="urlForm">
+              <label for="imgUrl" class="sr-only">Image URL</label>
+              <input type="url" id="imgUrl" placeholder="…or paste an image URL" autocomplete="off">
+              <button class="btn btn-ghost" type="submit">Load</button>
+            </form>
+            <button class="link-btn" id="sampleBtn" type="button">Use a random sample image</button>
+            <p class="error" id="inputError" role="alert" hidden></p>
+          </div>
+
+          <div class="panel" id="cropPanel" hidden>
+            <h2 class="panel-title"><span class="step-n sm">2</span> Select one line of text</h2>
+            <p class="muted small">Drag on the image to select. The whole image is used if you don't select anything.</p>
+            <div class="crop-stage" id="cropStage">
+              <canvas id="cropCanvas"></canvas>
+              <div class="crop-rect" id="cropRect" hidden></div>
+            </div>
+            <div class="crop-tools">
+              <button class="btn btn-sm btn-ghost" id="resetCrop" type="button">Reset selection</button>
+              <label class="check"><input type="checkbox" id="deskew" checked> Straighten tilted text</label>
+            </div>
+            <div class="field">
+              <label for="glyphText">Text in your selection <span class="muted">(exactly as shown, including capitals and line breaks)</span></label>
+              <div class="url-row">
+                <textarea id="glyphText" rows="1" placeholder="e.g. Summer Sale" autocomplete="off" spellcheck="false" aria-describedby="glyphHint"></textarea>
+                <button class="btn btn-ghost" id="ocrBtn" type="button" title="Read the text automatically">Read text</button>
+              </div>
+              <p class="muted small" id="glyphHint">For several lines, press Shift+Enter between them.</p>
+              <p class="muted small" id="ocrStatus" aria-live="polite"></p>
+            </div>
+            <div class="field" id="wsField" hidden>
+              <label for="wsSelect">Save to</label>
+              <select id="wsSelect"><option value="">My history</option></select>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" id="detectBtn" type="button">Identify font</button>
+            <p class="muted small" id="quotaNote" aria-live="polite"></p>
+            <p class="error" id="detectError" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div id="results" class="results" hidden>
+          <div class="results-head">
+            <div>
+              <h2>Top matches</h2>
+              <p class="muted small" id="resultMeta" aria-live="polite"></p>
+            </div>
+            <div class="field preview-field">
+              <label for="previewText">Preview text</label>
+              <input id="previewText" type="text" placeholder="Type to preview in every font">
+            </div>
+          </div>
+          <p class="warn" id="lowConfidence" role="status" hidden></p>
+          <div class="original">
+            <span class="label">Your image</span>
+            <div class="original-imgs">
+              <img id="origThumb" alt="Your selected text">
+              <img id="inkThumb" alt="Your selected text after cleaning">
+            </div>
+          </div>
+          <div class="create-callout" id="createCallout" hidden>
+            <p id="createCalloutText"></p>
+            <button class="btn btn-sm btn-primary" id="createFromResult" type="button">Create a font in this style</button>
+          </div>
+          <ol class="match-list" id="matchList"></ol>
+          <button class="btn btn-ghost btn-block" id="moreBtn" type="button">Show top 20</button>
+          <div class="result-actions" id="resultActions" hidden>
+            <button class="btn btn-sm btn-ghost" id="shareBtn" type="button">Copy share link</button>
+          </div>
+        </div>
+      </div>
+      <div class="status-bar" id="indexStatus" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ INSPECT ============ -->
+    <section class="page" data-page="inspect" hidden>
+      <div class="wrap section-tight">
+        <div class="page-head">
+          <h1>Website font inspector</h1>
+          <p class="muted">See every font a page uses, with weights, sizes and the elements that use it.</p>
+        </div>
+        <div class="panel">
+          <form id="inspectForm">
+            <div class="field">
+              <label for="inspUrl">Website URL</label>
+              <div class="url-row">
+                <input type="url" id="inspUrl" placeholder="https://example.com" autocomplete="off">
+                <button class="btn btn-primary" type="submit">Inspect</button>
+              </div>
+            </div>
+            <details id="htmlDetails">
+              <summary>Or paste the page's HTML source</summary>
+              <p class="muted small">Many sites block requests from other websites. If so, open the page, press <kbd>Ctrl</kbd>+<kbd>U</kbd>, copy the source and paste it here. Keep the URL above so stylesheets and fonts load.</p>
+              <label for="inspHtml" class="sr-only">HTML source</label>
+              <textarea id="inspHtml" rows="7" placeholder="<!DOCTYPE html>…"></textarea>
+            </details>
+            <button class="link-btn" type="button" id="inspSample">Inspect a sample page</button>
+          </form>
+          <p class="error" id="inspError" role="alert" hidden></p>
+          <p class="muted small" id="inspStatus" aria-live="polite"></p>
+        </div>
+        <div id="inspResults" class="insp-results"></div>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section class="page" data-page="history" hidden>
+      <div class="wrap section-tight">
+        <div class="page-head row-between">
+          <div>
+            <h1>Detection history</h1>
+            <p class="muted" id="historyNote">Your detections, saved to your account.</p>
+          </div>
+          <div class="row-gap">
+            <select id="historyWs" aria-label="Whose history" hidden><option value="">My history</option></select>
+            <button class="btn btn-ghost" id="clearHistory" type="button">Delete all</button>
+          </div>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ API ============ -->
+    <section class="page" data-page="api" hidden>
+      <div class="wrap section-tight docs">
+        <div class="page-head">
+          <span class="pill pill-live">Live</span>
+          <h1>FontLens API</h1>
+          <p class="muted">Add font identification to print-on-demand, design and e-commerce tools. Free, with a fair-use limit of 1,000 calls a day.</p>
+        </div>
+        <h2>Authentication</h2>
+        <p>Every request needs your API key in the <code>Authorization</code> header.</p>
+        <pre><code>Authorization: Bearer fl_live_xxxxxxxxxxxxxxxx</code></pre>
+
+        <h2><span class="method">POST</span> /v1/detect</h2>
+        <p>Identify fonts in an image or PDF (each PDF page counts as one call). Send a multipart upload (<code>file</code>), or JSON with <code>image_url</code> or <code>image_base64</code>. Add <code>text</code> with the exact words in the image for the best accuracy; without it the text is read automatically.</p>
+        <pre><code>curl https://YOUR-FONTLENS-HOST/v1/detect \
+  -H "Authorization: Bearer $FONTLENS_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "image_url": "https://example.com/banner.png",
+    "top_k": 5,
+    "include_alternatives": true,
+    "regions": "auto"
+  }'</code></pre>
+        <p>Response</p>
+        <pre><code>{
+  "id": "det_8f2a...",
+  "regions": [{
+    "bbox": [34, 20, 410, 88],
+    "text": "Summer Sale",
+    "matches": [{
+      "family": "Montserrat",
+      "style": "Bold",
+      "score": 0.94,
+      "licence": "OFL",
+      "is_free": true,
+      "source_url": "https://fonts.google.com/specimen/Montserrat",
+      "css": "&lt;link href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@700\" rel=\"stylesheet\"&gt;"
+    }],
+    "free_alternatives": ["Raleway", "Poppins", "Nunito Sans"]
+  }],
+  "model_version": "fl-1.2",
+  "processing_ms": 1840
+}</code></pre>
+
+        <h2><span class="method">POST</span> /v1/inspect</h2>
+        <p>List the font families a website uses, with weights, sizes and element selectors.</p>
+        <pre><code>{ "url": "https://example.com" }</code></pre>
+
+        <h2><span class="method">POST</span> /v1/batch</h2>
+        <p>Start a job of up to 100 images. Pass <code>approved_fonts</code> for a brand audit and <code>webhook_url</code> to be called when it finishes. Poll <code>GET /v1/batch/{id}</code>, and download <code>GET /v1/batch/{id}/report.csv</code> or <code>report.pdf</code>.</p>
+        <pre><code>{ "images": [{ "image_url": "https://example.com/a.png", "name": "Hero banner" }],
+  "approved_fonts": ["Inter", "Playfair Display"],
+  "webhook_url": "https://example.com/hooks/fontlens" }</code></pre>
+        <p class="muted small">Webhooks carry <code>X-FontLens-Signature: t=&lt;unix time&gt;,v1=&lt;hex&gt;</code>: an HMAC-SHA256 of <code>t + "." + body</code> using the webhook secret from your account. Reject requests older than 5 minutes.</p>
+
+        <h2><span class="method get">GET</span> /v1/usage</h2>
+        <p>Calls used today and this month, and what's left of today's fair-use limit.</p>
+
+        <h2>Errors</h2>
+        <div class="table-scroll">
+          <table class="compare">
+            <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>400</td><td>Invalid input (unsupported format, no text found)</td></tr>
+              <tr><td>401</td><td>Missing or invalid API key</td></tr>
+              <tr><td>413</td><td>File too large</td></tr>
+              <tr><td>429</td><td>Rate limit or quota exceeded</td></tr>
+              <tr><td>500</td><td>Internal error</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card api-cta">
+          <div><h3>Create an API key</h3><p class="muted small">First 500 calls free every month. Full reference: <a href="/api/docs" target="_blank" rel="noopener">interactive OpenAPI docs</a>.</p></div>
+          <a class="btn btn-primary" href="#/account?tab=api">Get a key</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOLS ============ -->
+    <section class="page" data-page="tools" hidden>
+      <div class="wrap section-tight">
+        <div class="page-head">
+          <h1>Font tools</h1>
+          <p class="muted">Free tools for picking, pairing and using type. No account needed.</p>
+        </div>
+        <div class="tabs" role="tablist" id="toolTabs">
+          <button role="tab" data-tab="text">Font generator</button>
+          <button role="tab" data-tab="pairing">Font pairing</button>
+          <button role="tab" data-tab="browse">Font browser</button>
+          <button role="tab" data-tab="scale">Type scale</button>
+        </div>
+        <div id="toolBody" class="tool-body" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ============ FONT CREATOR ============ -->
+    <section class="page" data-page="create" hidden>
+      <div class="wrap section-tight">
+        <div class="page-head">
+          <h1>Create a font</h1>
+          <p class="muted">Turn a sample of lettering into a font you can install and use, or start from scratch and draw your own letters. Free.</p>
+        </div>
+        <div id="createBody"></div>
+      </div>
+    </section>
+
+    <!-- ============ EXTENSION ============ -->
+    <section class="page" data-page="extension" hidden>
+      <div class="wrap section-tight ext-page">
+        <div class="page-head">
+          <h1>FontLens for Chrome and Edge</h1>
+          <p class="muted">Identify fonts without leaving the page you're on. Free, like everything else.</p>
+        </div>
+        <div class="ext-grid">
+          <div class="card"><h3>Fonts on this page</h3><p class="muted">Click the toolbar button to see every font a page uses, how much of the page each one sets, and copy its CSS.</p></div>
+          <div class="card"><h3>Hover inspector</h3><p class="muted">Point at any text to see its font, weight, size, line height and colour. Click to copy the CSS. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></p></div>
+          <div class="card"><h3>Identify from pixels</h3><p class="muted">Drag around text anywhere, even in images, logos or videos, and FontLens matches it against 2,500+ fonts. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></p></div>
+          <div class="card"><h3>Right-click menus</h3><p class="muted">“What font is this?” on selected text, and “Identify the font in this image” on any image. Then make your own font in that style.</p></div>
+        </div>
+        <div class="card ext-install">
+          <h2>Install</h2>
+          <ol>
+            <li><a class="btn btn-primary btn-sm" href="/fontlens-extension.zip" download>Download the extension</a> and unzip it.</li>
+            <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and turn on <b>Developer mode</b>.</li>
+            <li>Click <b>Load unpacked</b> and choose the <code>fontlens-extension</code> folder.</li>
+            <li>Pin FontLens to the toolbar. If your FontLens site isn't at <code>http://localhost:8000</code>, set its address in the extension's settings.</li>
+          </ol>
+          <p class="muted small">The extension reads a page only when you use it there, sends images only to your FontLens server, and has no tracking. Sign in on the FontLens site in the same browser to use your account.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHARED RESULT ============ -->
+    <section class="page" data-page="r" hidden>
+      <div class="wrap section-tight">
+        <div class="page-head"><h1>Shared font result</h1><p class="muted" id="sharedMeta"></p></div>
+        <div id="sharedBody"></div>
+      </div>
+    </section>
+
+    <!-- ============ ACCOUNT ============ -->
+    <section class="page" data-page="account" hidden>
+      <div class="wrap section-tight">
+        <div class="page-head row-between">
+          <div><h1>Your account</h1><p class="muted" id="accountMeta"></p></div>
+          <button class="btn btn-ghost" id="logoutBtn" type="button">Log out</button>
+        </div>
+        <div class="tabs" role="tablist" id="accountTabs">
+          <button role="tab" data-tab="profile">Profile</button>
+          <button role="tab" data-tab="api">API keys</button>
+          <button role="tab" data-tab="collections">Collections</button>
+          <button role="tab" data-tab="team">Team</button>
+          <button role="tab" data-tab="batch">Batch jobs</button>
+          <button role="tab" data-tab="data">Your data</button>
+        </div>
+        <div id="accountBody" class="account-body" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ============ ADMIN ============ -->
+    <section class="page" data-page="admin" hidden>
+      <div class="wrap section-tight">
+        <div class="page-head"><h1>Admin</h1><p class="muted">Metrics, review queue, users and the font index.</p></div>
+        <div class="tabs" role="tablist" id="adminTabs">
+          <button role="tab" data-tab="stats">Dashboard</button>
+          <button role="tab" data-tab="review">Review queue</button>
+          <button role="tab" data-tab="users">Users</button>
+          <button role="tab" data-tab="fonts">Fonts</button>
+        </div>
+        <div id="adminBody" class="account-body" role="tabpanel"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a href="#/" class="brand"><span class="brand-mark">Aa</span><span>FontLens</span></a>
+        <p class="muted small">FontLens never hosts or sells font files. Links go to official sources only.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#/detect">Identify font</a><a href="#/inspect">Website inspector</a><a href="#/tools">Font generator</a><a href="#/tools?tab=pairing">Font pairing</a><a href="#/create">Create a font</a><a href="#/extension">Browser extension</a><a href="#/api">API</a>
+      </div>
+      <p class="muted small privacy" id="privacyNote">Privacy: images you check without an account are deleted after 24 hours. Signed-in history is kept until you delete it, and you can export or delete all your data from your account.</p>
+    </div>
+  </footer>
+
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <form id="authForm" novalidate>
+      <h3 id="authTitle">Log in</h3>
+      <div class="tabs tabs-sm" role="tablist">
+        <button type="button" role="tab" data-mode="login">Log in</button>
+        <button type="button" role="tab" data-mode="signup">Sign up</button>
+      </div>
+      <div class="field" data-for="signup"><label for="authName">Name</label><input id="authName" autocomplete="name"></div>
+      <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required></div>
+      <div class="field" data-for="login signup reset"><label for="authPassword">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="10" required>
+        <p class="muted small" data-for="signup reset">At least 10 characters.</p></div>
+      <p class="error" id="authError" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="link-btn" id="forgotBtn" data-for="login">Forgot password?</button>
+        <button type="button" class="btn btn-ghost" id="authCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="authSubmit">Log in</button>
+      </div>
+      <a class="btn btn-ghost btn-block" id="googleBtn" href="/api/auth/google/start" hidden data-for="login signup">Continue with Google</a>
+    </form>
+  </dialog>
+
+  <dialog id="pdfDialog" aria-labelledby="pdfTitle">
+    <h3 id="pdfTitle">Pick a page</h3>
+    <div id="pdfPages" class="pdf-pages"></div>
+    <div class="dialog-actions"><button type="button" class="btn btn-ghost" id="pdfCancel">Cancel</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

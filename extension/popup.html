@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FontLens</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header class="bar">
+    <span class="mark">Aa</span><b>FontLens</b>
+    <a href="options.html" target="_blank" class="gear" title="Settings" aria-label="Settings">⚙</a>
+  </header>
+  <div class="actions">
+    <button id="pick" class="btn primary" type="button">Identify a font on screen<small>Drag around text, even in images · Alt+Shift+F</small></button>
+    <button id="inspect" class="btn" type="button">Inspect fonts on hover<small>Font, size and colour of any text · Alt+Shift+I</small></button>
+  </div>
+  <section>
+    <h2>Fonts on this page</h2>
+    <ul id="fonts" class="fonts"><li class="muted">Reading the page…</li></ul>
+  </section>
+  <footer id="status" class="muted small"></footer>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
