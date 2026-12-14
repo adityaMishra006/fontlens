@@ -165,7 +165,7 @@ async def add_font(file: UploadFile = File(...), family: str = Form("", max_leng
     key = storage.put("fonts", data, ext)
     try:
         cat.add_custom(name=name, cat=category, licence=licence, url=source_url, foundry=foundry, weight=weight,
-                       path=storage.path_for(key), metrics=metrics, profiles=profiles, is_free=is_free)
+                       path=storage.local_path(key), metrics=metrics, profiles=profiles, is_free=is_free)
     except ValueError as e:
         storage.delete(key)
         raise HTTPException(409, str(e)) from e
@@ -196,7 +196,7 @@ def load_custom_fonts(db: Session) -> None:
     cat = catalogue()
     for f in db.scalars(select(Font).order_by(Font.id)):
         try:
-            p = storage.path_for(f.file_key)
+            p = storage.local_path(f.file_key)
             metrics, profiles, _ = measure(p.read_bytes(), cat)
             cat.add_custom(name=f.family, cat=f.category, licence=f.licence_type, url=f.source_url, foundry=f.foundry,
                            weight=f.weight, path=p, metrics=metrics, profiles=profiles, is_free=f.is_free)

@@ -15,7 +15,33 @@ from sqlalchemy.orm import Session
 
 from .config import settings
 from .db import get_db
-from .models import ApiKey, User, now
+from .models import ApiKey, AppSecret, User, now
+
+_secret: str | None = None
+
+
+def secret() -> str:
+    """The key that signs sessions. Set FL_SECRET_KEY, or in production on a server database one is
+    generated on first start and kept in the database, so sessions survive restarts."""
+    global _secret
+    if _secret:
+        return _secret
+    s = settings()
+    if s.secret_key != "dev-only-change-me" or not s.production:
+        _secret = s.secret_key
+        return _secret
+    from .db import SessionLocal
+    with SessionLocal() as db:
+        row = db.get(AppSecret, "session_key")
+        if not row:
+            db.add(AppSecret(name="session_key", value=secrets.token_urlsafe(48)))
+            try:
+                db.commit()
+            except Exception:  # noqa: BLE001 - another worker made it first
+                db.rollback()
+            row = db.get(AppSecret, "session_key")
+        _secret = row.value
+    return _secret
 
 SESSION_COOKIE = "fl_session"
 SESSION_DAYS = 30
@@ -62,7 +88,7 @@ def new_token() -> tuple[str, str]:
 
 def ip_hash(request: Request) -> str:
     ip = request.client.host if request.client else "unknown"
-    return hmac.new(settings().secret_key.encode(), ip.encode(), hashlib.sha256).hexdigest()
+    return hmac.new(secret().encode(), ip.encode(), hashlib.sha256).hexdigest()
 
 
 def sign(payload: str, secret: str) -> str:
@@ -73,7 +99,7 @@ def sign(payload: str, secret: str) -> str:
 
 def set_session(response: Response, user: User) -> None:
     exp = datetime.now(timezone.utc) + timedelta(days=SESSION_DAYS)
-    token = jwt.encode({"sub": user.id, "sv": user.session_version, "exp": exp}, settings().secret_key, "HS256")
+    token = jwt.encode({"sub": user.id, "sv": user.session_version, "exp": exp}, secret(), "HS256")
     response.set_cookie(SESSION_COOKIE, token, max_age=SESSION_DAYS * 86400, httponly=True,
                         secure=settings().production, samesite="lax", path="/")
 
@@ -87,7 +113,7 @@ def _session_user(request: Request, db: Session) -> User | None:
     if not token:
         return None
     try:
-        data = jwt.decode(token, settings().secret_key, algorithms=["HS256"])
+        data = jwt.decode(token, secret(), algorithms=["HS256"])
     except jwt.PyJWTError:
         return None
     user = db.get(User, data.get("sub"))

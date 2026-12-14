@@ -10,7 +10,7 @@ import pytest
 
 TMP = Path(tempfile.mkdtemp(prefix="fontlens-test-"))
 os.environ.update({
-    "FL_DATABASE_URL": f"sqlite:///{(TMP / 'test.db').as_posix()}",
+    "FL_DATABASE_URL": os.environ.get("FL_TEST_DATABASE_URL") or f"sqlite:///{(TMP / 'test.db').as_posix()}",
     "FL_STORAGE_DIR": str(TMP / "storage"),
     "FL_ANON_DAILY_QUOTA": "3",
     "FL_ADMIN_EMAILS": '["admin@example.com"]',
