@@ -36,11 +36,22 @@ export async function connect() {
     server.online = true;
     server.google = me.google;
     setUser(me.user);
-  } catch {
+  } catch (e) {
     server.online = false;
+    server.waking = [0, 502, 503, 504].includes(e.status); // free hosting sleeps when idle
     setUser(null);
   }
   return server.online;
+}
+
+// While the backend wakes up (up to about a minute on free hosting), keeps checking in the
+// background; the site works in the browser meanwhile. Calls onOnline once it answers.
+export function keepConnecting(onOnline, waits = [5, 10, 15, 20, 30, 40]) {
+  if (server.online || !server.waking || !waits.length) return;
+  setTimeout(async () => {
+    if (await connect()) onOnline();
+    else keepConnecting(onOnline, waits.slice(1));
+  }, waits[0] * 1000);
 }
 
 export const has = feature => !!server.user?.plan?.features?.[feature];

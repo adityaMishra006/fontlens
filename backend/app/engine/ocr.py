@@ -18,7 +18,7 @@ def _engine():
             _ocr = RapidOCR()
             # Default detector input upsizes the short side to 736 px; cap the long side instead
             # (about 2x faster on typical screenshots, same results for text this size).
-            pre = _ocr.text_detector.preprocess_op
+            pre = getattr(getattr(_ocr, "text_detector", None), "preprocess_op", None)  # missing in other versions
             for op in (pre if isinstance(pre, list) else getattr(pre, "ops", [])):
                 if hasattr(op, "limit_side_len"):
                     op.limit_side_len, op.limit_type = 960, "max"

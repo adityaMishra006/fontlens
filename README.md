@@ -51,11 +51,15 @@ python -m pytest -q
 
 **Website on Vercel (static).** `vercel.json` runs `node tools/build-static.mjs`, which copies `index.html`, `css/`, `js/` and `data/` into `dist/` and zips `extension/` into `dist/fontlens-extension.zip`. Without a backend, the site identifies fonts in the visitor's browser, and the font tools and the extension's page inspector work. Accounts, history sync, the font creator, the API and identification from the extension need the backend.
 
-**Backend.** The FastAPI app doesn't fit Vercel's functions: it needs the font files (about 440 MB in `tools/.cache`), OCR and OpenCV, a permanent disk or object storage for uploads and created fonts, and a background thread for maintenance. Run it on a container host (Render, Railway, Fly.io, Hugging Face Spaces or a VM) with `FL_ENV=production`, a real `FL_SECRET_KEY` and a Postgres `FL_DATABASE_URL`. Then point the Vercel site at it with a rewrite in `vercel.json`, so cookies stay same-origin:
+**Backend on Render (free) with a Postgres database.** The FastAPI app doesn't fit Vercel's functions (OCR, OpenCV and about 430 MB of font files), so it runs as a Docker web service on Render, from `render.yaml` and `deploy/render/Dockerfile`. Vercel forwards `/api` and `/v1` to it (the `rewrites` in `vercel.json`), so the site and API share one origin and cookies stay first-party.
 
-```json
-"rewrites": [{ "source": "/api/:path*", "destination": "https://YOUR-BACKEND-HOST/api/:path*" }]
-```
+- **Fonts.** Some of the font files may not be republished, so they live in a private Hugging Face dataset and are downloaded while the image builds. Upload them once with `python tools/deploy-hf.py fonts` after `hf auth login`.
+- **Database.** Any Postgres works (for example Neon, which can be created from Vercel's Storage tab). With a server database, uploads, reports and created fonts are stored in it too (`FL_BLOB_STORE=auto`), because the free instance's disk is wiped on restart. If `FL_SECRET_KEY` isn't set, a signing key is generated once and kept in the database.
+- **Setting up.** In Render choose New → Blueprint, pick this repository and fill in `FL_DATABASE_URL` and `HF_TOKEN` (a Hugging Face read token). Pushes to `main` that touch `backend/`, `data/` or the deploy files redeploy it.
+- **Free plan limits.** 512 MB of memory (FontLens peaks around 250 MB) and a small share of a CPU, so identification is slower than on a laptop. The service sleeps after 15 minutes without visits; the site keeps working in the browser and switches over when the server wakes (about a minute). The website inspector uses its HTML-and-CSS mode, without a browser.
+- **Email.** Set `FL_SMTP_HOST`, `FL_SMTP_USER`, `FL_SMTP_PASSWORD` and `FL_MAIL_FROM` in Render (any SMTP service, such as Brevo's free plan) so sign-up and password emails are sent.
+
+`deploy/huggingface/` holds the same setup for a Hugging Face Docker Space (`python tools/deploy-hf.py space`), which needs Hugging Face PRO.
 
 ## Configuration
 
@@ -63,9 +67,9 @@ Settings come from environment variables with the `FL_` prefix, or from `backend
 
 | Setting | Purpose |
 |---|---|
-| `FL_ENV=production`, `FL_SECRET_KEY` | Production mode: secure cookies, HSTS. The app refuses to start with the default key |
+| `FL_ENV=production`, `FL_SECRET_KEY` | Production mode: secure cookies, HSTS. With SQLite the app refuses to start without a key; with Postgres it generates one and keeps it in the database |
 | `FL_PUBLIC_URL` | Used in emails, share links and OAuth redirects |
-| `FL_DATABASE_URL` | e.g. `postgresql+psycopg://…` (default: SQLite) |
+| `FL_DATABASE_URL` | e.g. `postgresql://…` (default: SQLite). `postgres://` URLs from Neon and others are accepted |
 | `FL_ADMIN_EMAILS` | JSON list. These accounts get the Admin console |
 | `FL_SMTP_*`, `FL_MAIL_FROM` | Outgoing email |
 | `FL_GOOGLE_CLIENT_ID/SECRET` | "Continue with Google" |

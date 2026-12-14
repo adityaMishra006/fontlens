@@ -1,6 +1,6 @@
 import { LICENCES, CATEGORY_LABEL, GENERIC, googleCssUrl, cssSnippet } from './fonts.js';
 import { initEngine, detect, makeSample, makeCanvas, getFont, popularFamilies, loadSubsetFaces, ensureDisplayFonts, datasetInfo } from './engine.js';
-import { server, api, connect, onAuthChange, setUser, has, adaptResult } from './server.js';
+import { server, api, connect, keepConnecting, onAuthChange, setUser, has, adaptResult } from './server.js';
 import { renderAccount, renderAdmin, openAuth, initAccount } from './account.js';
 import { renderTools, initTools } from './tools.js';
 import { renderCreator, initCreator, createFromSample } from './creator.js';
@@ -817,12 +817,23 @@ function renderServerInspect(res) {
 initAccount({ toast, esc, setUser, onDone: () => route() });
 initTools({ toast, esc });
 initCreator({ toast, esc, openAuth });
-connect().then(online => {
+const heroFine = $('#heroFine').textContent;
+function connected(online) {
   $('#privacyNote').textContent = online
     ? 'Privacy: images you check without an account are deleted after 24 hours. Signed-in history is kept until you delete it, and you can export or delete all your data from your account.'
     : 'Privacy: in this version, images are analysed on your device and are not uploaded. History is stored only in this browser, and you can delete it any time.';
-  if (!online) $('#heroFine').textContent = 'Free, no sign-up. Images are processed in your browser and never uploaded.';
+  $('#heroFine').textContent = online ? heroFine : 'Free, no sign-up. Images are processed in your browser and never uploaded.';
+}
+connect().then(online => {
+  connected(online);
   route();
+  // The backend was asleep: once it answers, redraw only pages that need it, so nobody loses their place.
+  keepConnecting(() => {
+    connected(true);
+    const page = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+    if (['create', 'account', 'history', 'admin', 'r', 'verify', 'reset', 'join'].includes(page)) route();
+    toast('Connected to the FontLens server: accounts and the font creator are ready.');
+  });
 });
 if (!/^#\/?(verify|reset|join)\b/.test(location.hash)) route(); // email links wait for the server check
 if ('requestIdleCallback' in window) requestIdleCallback(() => setTimeout(warmIndex, 1500));
