@@ -37,8 +37,8 @@ def main() -> None:
 
     if a.what == "fonts":
         api.create_repo(fonts_repo, repo_type="dataset", private=True, exist_ok=True)
-        api.upload_large_folder(repo_id=fonts_repo, repo_type="dataset", folder_path=ROOT / "tools" / ".cache",
-                                allow_patterns=["ttf/*", "extra/**"])
+        api.upload_folder(repo_id=fonts_repo, repo_type="dataset", folder_path=ROOT / "tools" / ".cache",
+                          allow_patterns=["ttf/*", "extra/**"], commit_message="Font files")
         print(f"fonts: https://huggingface.co/datasets/{fonts_repo} (private)")
         return
 

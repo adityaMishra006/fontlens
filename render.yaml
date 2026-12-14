@@ -1,0 +1,22 @@
+# Render Blueprint for the FontLens backend. The website stays on Vercel, which forwards /api and /v1 here.
+services:
+  - type: web
+    name: fontlens-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    buildFilter:
+      paths: ["backend/**", "data/**", "deploy/render/**", "render.yaml"]
+    envVars:
+      - key: FL_DATABASE_URL     # PostgreSQL connection string, e.g. from Neon
+        sync: false
+      - key: HF_TOKEN            # Hugging Face read token for the private font dataset
+        sync: false
+      - key: FL_PUBLIC_URL
+        value: https://fontlens-two.vercel.app
+      - key: FONTS_REPO
+        value: aditya006/fontlens-fonts
